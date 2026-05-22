@@ -1,0 +1,389 @@
+/* 基本リセットとフォント定義 */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    user-select: none;
+}
+
+body {
+    background-color: #020617;
+    color: #f8fafc;
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    overflow: hidden;
+    height: 100vh;
+    width: 100vw;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* 背景の環境演出 */
+.stars-container {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    background: radial-gradient(circle at 50% 50%, #0f172a 0%, #020617 100%);
+}
+
+.star {
+    position: absolute;
+    background-color: #ffffff;
+    border-radius: 50%;
+    animation: pulse var(--duration) infinite ease-in-out;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 0.2; }
+    50% { opacity: 1; }
+}
+
+.shooting-stars-layer {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* 流れ星の演出用CSS */
+.shooting-star {
+    position: absolute;
+    width: 100px;
+    height: 2px;
+    background: linear-gradient(90deg, #fbbf24, transparent);
+    transform: rotate(-35deg);
+    animation: shoot 0.8s linear forwards;
+}
+
+@keyframes shoot {
+    0% { transform: translate(0, 0) rotate(-35deg); opacity: 1; }
+    100% { transform: translate(-300px, 200px) rotate(-35deg); opacity: 0; }
+}
+
+/* アプリコンテナ */
+.app-container {
+    position: relative;
+    width: 100%;
+    max-width: 450px;
+    height: 100vh;
+    max-height: 850px;
+    z-index: 2;
+    overflow: hidden;
+}
+
+.screen {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.6s ease;
+}
+
+.screen.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+/* クロ猫（キャラクター）のデザイン */
+.cat-dialog-box {
+    width: 100%;
+    background: rgba(30, 41, 59, 0.7);
+    border: 1px solid rgba(251, 191, 36, 0.2);
+    border-radius: 20px;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.cat-avatar {
+    width: 70px;
+    height: 70px;
+    background-color: #1e293b;
+    border-radius: 50%;
+    position: relative;
+    border: 2px solid #fbbf24;
+    flex-shrink: 0;
+}
+
+.cat-face {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+.cat-eye {
+    position: absolute;
+    top: 25px;
+    width: 14px;
+    height: 14px;
+    background-color: #fbbf24;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.cat-eye.left { left: 15px; }
+.cat-eye.right { right: 15px; }
+
+.clock-dial {
+    width: 2px;
+    height: 8px;
+    background-color: #020617;
+    transform-origin: bottom center;
+    animation: tick 2s infinite linear;
+}
+
+@keyframes tick {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.dialog-text {
+    font-size: 14px;
+    line-height: 1.5;
+    color: #e2e8f0;
+}
+
+/* 3D風 月ギミック */
+.moon-stage {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+}
+
+.moon-wrapper {
+    position: relative;
+    width: 180px;
+    height: 180px;
+    cursor: grab;
+    transition: transform 0.1s ease;
+}
+
+.moon-body {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at 30% 30%, #fef08a 0%, #fbbf24 70%, #d97706 100%);
+    border-radius: 50%;
+    box-shadow: 0 0 40px rgba(251, 191, 36, 0.4);
+}
+
+/* 重なりで三日月を作る影 */
+.moon-shadow {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background-color: #090d16;
+    border-radius: 50%;
+    top: -10px;
+    left: 45px;
+    transition: left 0.3s ease;
+}
+
+.guide-text {
+    margin-top: 30px;
+    font-size: 12px;
+    color: #94a3b8;
+    letter-spacing: 0.2em;
+}
+
+/* 結果画面：おみくじカード */
+.screen-title {
+    color: #fbbf24;
+    font-size: 24px;
+    margin-top: 10px;
+    letter-spacing: 0.1em;
+}
+
+.subtitle {
+    font-size: 13px;
+    color: #94a3b8;
+    margin-top: 5px;
+}
+
+.fortune-card {
+    width: 100%;
+    background: rgba(15, 23, 42, 0.8);
+    border: 1px solid rgba(251, 191, 36, 0.3);
+    border-radius: 24px;
+    padding: 35px 25px;
+    text-align: center;
+    box-shadow: 0 15px 30px rgba(0,0,0,0.5);
+    margin: auto 0;
+}
+
+.poem-text {
+    font-size: 18px;
+    line-height: 1.8;
+    color: #f1f5f9;
+    font-style: italic;
+    white-space: pre-line;
+}
+
+.divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(251, 191, 36, 0.4), transparent);
+    margin: 30px 0;
+}
+
+.challenge-title {
+    color: #fbbf24;
+    font-size: 14px;
+    font-weight: bold;
+    margin-bottom: 15px;
+    letter-spacing: 0.05em;
+}
+
+.challenge-text {
+    font-size: 16px;
+    line-height: 1.6;
+    color: #cbd5e1;
+}
+
+/* ボタンデザイン */
+.action-buttons, .back-zone {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.btn {
+    width: 100%;
+    padding: 16px;
+    border-radius: 30px;
+    border: none;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #fbbf24 0%, #d97706 100%);
+    color: #020617;
+    box-shadow: 0 4px 15px rgba(217, 119, 6, 0.3);
+}
+
+.btn-secondary {
+    background: rgba(30, 41, 59, 0.8);
+    color: #f1f5f9;
+    border: 1px solid rgba(251, 191, 36, 0.2);
+}
+
+.btn:active {
+    transform: scale(0.98);
+}
+
+/* 星の海（コミュニティ） */
+.ocean-container {
+    width: 100%;
+    flex-grow: 1;
+    position: relative;
+    overflow: hidden;
+    margin: 20px 0;
+}
+
+.ocean-star {
+    position: absolute;
+    background: rgba(30, 41, 59, 0.9);
+    border: 1px solid rgba(251, 191, 36, 0.3);
+    padding: 12px 16px;
+    border-radius: 20px;
+    font-size: 13px;
+    max-width: 260px;
+    color: #e2e8f0;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    animation: float 6s infinite ease-in-out;
+    cursor: pointer;
+    transition: transform 0.3s;
+}
+
+.ocean-star:hover {
+    border-color: #fbbf24;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-15px); }
+}
+
+/* クロ猫就寝演出（エンディング） */
+.bed-scene {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+    gap: 40px;
+}
+
+.sleeping-cat {
+    width: 120px;
+    height: 80px;
+    background-color: #1e293b;
+    border-radius: 40px 40px 10px 10px;
+    position: relative;
+    border: 2px solid #fbbf24;
+}
+
+.cat-eyes-closed {
+    position: absolute;
+    top: 25px;
+    left: 25px;
+    width: 70px;
+    height: 2px;
+    display: flex;
+    justify-content: space-between;
+}
+
+.cat-eyes-closed::before, .cat-eyes-closed::after {
+    content: '';
+    width: 15px;
+    height: 8px;
+    border-bottom: 3px solid #fbbf24;
+    border-radius: 0 0 10px 10px;
+}
+
+.futon {
+    position: absolute;
+    bottom: -5px;
+    left: -5px;
+    width: 130px;
+    height: 45px;
+    background: linear-gradient(to bottom, #3b82f6, #1d4ed8);
+    border-radius: 10px;
+    border: 1px solid rgba(255,255,255,0.2);
+}
+
+.goodnight-text {
+    font-size: 18px;
+    color: #94a3b8;
+    letter-spacing: 0.1em;
+    animation: fadeInOut 3s forwards;
+}
+
+@keyframes fadeInOut {
+    0% { opacity: 0; }
+    20% { opacity: 1; }
+    80% { opacity: 1; }
+    100% { opacity: 0.3; }
+}

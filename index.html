@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ミッドナイト・ムーン・クロック</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+
+    <div class="stars-container" id="starsContainer"></div>
+    <div class="shooting-stars-layer" id="shootingStarsLayer"></div>
+
+    <div class="app-container" id="appContainer">
+        
+        <div id="mainScreen" class="screen active">
+            <div class="cat-dialog-box">
+                <div class="cat-avatar">
+                    <div class="cat-face">
+                        <div class="cat-eye left"><div class="clock-dial"></div></div>
+                        <div class="cat-eye right"><div class="clock-dial"></div></div>
+                        <div class="cat-whiskers">
+                            <div class="whisker left-hand"></div>
+                            <div class="whisker right-hand"></div>
+                        </div>
+                    </div>
+                </div>
+                <p class="dialog-text" id="catMessage">「お疲れ様。今日も色々あったね。月が重いよ。さあ、月を回してごらん」</p>
+            </div>
+
+            <div class="moon-stage">
+                <div class="moon-wrapper" id="moon">
+                    <div class="moon-body"></div>
+                    <div class="moon-shadow"></div>
+                </div>
+                <p class="guide-text">← 月をぐるっと回してください →</p>
+            </div>
+        </div>
+
+        <div id="resultScreen" class="screen">
+            <h2 class="screen-title">今夜のお告げ</h2>
+            <div class="fortune-card">
+                <p class="poem-text" id="poemText">ここにシュールな詩が表示されます</p>
+                <div class="divider"></div>
+                <p class="challenge-title"><i class="fa-solid fa-wand-magic-sparkles"></i> 明日の小さな挑戦</p>
+                <p class="challenge-text" id="challengeText">ここに挑戦内容が表示されます</p>
+            </div>
+
+            <div class="action-buttons">
+                <button class="btn btn-secondary" id="toCommunityBtn"><i class="fa-solid fa-user-group"></i> 星の海を覗く</button>
+                <button class="btn btn-primary" id="sleepBtn"><i class="fa-solid fa-moon"></i> 眠りにつく</button>
+            </div>
+        </div>
+
+        <div id="communityScreen" class="screen">
+            <h2 class="screen-title">星の海（みんなの夜）</h2>
+            <p class="subtitle">同じ夜空の下、誰かが唱えたシュールな決意</p>
+            
+            <div class="ocean-container" id="oceanContainer">
+                </div>
+
+            <div class="back-zone">
+                <button class="btn btn-primary" id="backToResultBtn"><i class="fa-solid fa-arrow-left"></i> 戻る</button>
+            </div>
+        </div>
+
+        <div id="endingScreen" class="screen">
+            <div class="bed-scene">
+                <div class="sleeping-cat" id="sleepingCat">
+                    <div class="cat-ears"></div>
+                    <div class="cat-eyes-closed"></div>
+                    <div class="futon"></div>
+                </div>
+                <p class="goodnight-text" id="goodnightText">「おやすみ。また明日ね」</p>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
