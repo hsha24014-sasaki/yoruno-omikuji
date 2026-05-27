@@ -1,15 +1,24 @@
-/* 基本リセットとフォント定義 */
+:root {
+    --bg-dark: #070d19;
+    --navy-slate: #0f172a;
+    --gold-bright: #fef08a;
+    --gold-dim: #fbbf24;
+    --gold-shadow: #d97706;
+    --text-white: #f8fafc;
+}
+
 * {
     box-sizing: border-box;
     margin: 0;
     padding: 0;
     user-select: none;
+    -webkit-user-drag: none;
 }
 
 body {
-    background-color: #020617;
-    color: #f8fafc;
-    font-family: 'Helvetica Neue', Arial, sans-serif;
+    background-color: #02040a;
+    color: var(--text-white);
+    font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Hiragino Kaku Gothic ProN", "メイリオ", sans-serif;
     overflow: hidden;
     height: 100vh;
     width: 100vw;
@@ -18,73 +27,64 @@ body {
     align-items: center;
 }
 
-/* 背景の環境演出 */
-.stars-container {
+/* 背景演出 */
+.stars-bg {
     position: absolute;
-    width: 100%;
-    height: 100%;
-    z-index: 0;
-    background: radial-gradient(circle at 50% 50%, #0f172a 0%, #020617 100%);
+    inset: 0;
+    z-index: 1;
+    background: radial-gradient(circle at 50% 30%, #0d1e3d 0%, #040814 80%);
 }
 
-.star {
+.ambient-star {
     position: absolute;
     background-color: #ffffff;
     border-radius: 50%;
-    animation: pulse var(--duration) infinite ease-in-out;
+    opacity: 0.3;
 }
 
-@keyframes pulse {
-    0%, 100% { opacity: 0.2; }
-    50% { opacity: 1; }
-}
-
-.shooting-stars-layer {
+.shooting-star-layer {
     position: absolute;
-    width: 100%;
-    height: 100%;
-    z-index: 1;
+    inset: 0;
+    z-index: 2;
     pointer-events: none;
 }
 
-/* 流れ星の演出用CSS */
-.shooting-star {
+.streak {
     position: absolute;
-    width: 100px;
-    height: 2px;
-    background: linear-gradient(90deg, #fbbf24, transparent);
-    transform: rotate(-35deg);
-    animation: shoot 0.8s linear forwards;
+    width: 80px;
+    height: 1px;
+    background: linear-gradient(90deg, rgba(254, 240, 138, 1), transparent);
+    transform: rotate(-40deg);
+    animation: flashAway 0.6s ease-out forwards;
 }
 
-@keyframes shoot {
-    0% { transform: translate(0, 0) rotate(-35deg); opacity: 1; }
-    100% { transform: translate(-300px, 200px) rotate(-35deg); opacity: 0; }
+@keyframes flashAway {
+    0% { transform: translate(0, 0) rotate(-40deg); opacity: 1; }
+    100% { transform: translate(-200px, 160px) rotate(-40deg); opacity: 0; }
 }
 
-/* アプリコンテナ */
-.app-container {
+/* アプリフレーム */
+.app-frame {
     position: relative;
     width: 100%;
-    max-width: 450px;
+    max-width: 412px;
     height: 100vh;
-    max-height: 850px;
-    z-index: 2;
+    max-height: 892px;
+    background-color: transparent;
+    z-index: 3;
     overflow: hidden;
 }
 
+/* 画面コントロール */
 .screen {
     position: absolute;
-    width: 100%;
-    height: 100%;
-    padding: 30px;
+    inset: 0;
+    padding: 20px;
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
-    align-items: center;
     opacity: 0;
     pointer-events: none;
-    transition: opacity 0.6s ease;
+    transition: opacity 0.5s ease;
 }
 
 .screen.active {
@@ -92,298 +92,506 @@ body {
     pointer-events: auto;
 }
 
-/* クロ猫（キャラクター）のデザイン */
-.cat-dialog-box {
+/* ヘッダー */
+.app-header {
     width: 100%;
-    background: rgba(30, 41, 59, 0.7);
-    border: 1px solid rgba(251, 191, 36, 0.2);
-    border-radius: 20px;
-    padding: 20px;
     display: flex;
     align-items: center;
-    gap: 15px;
-    margin-top: 20px;
+    padding: 10px 0;
 }
 
-.cat-avatar {
-    width: 70px;
-    height: 70px;
-    background-color: #1e293b;
-    border-radius: 50%;
+.app-header h1 {
+    font-size: 15px;
+    font-weight: 300;
+    letter-spacing: 0.05em;
+    color: #94a3b8;
+    margin: 0 auto;
+}
+
+/* 儀式画面 */
+.ritual-container {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    align-items: center;
+    padding: 20px 0;
+}
+
+.phase-title {
+    font-size: 20px;
+    font-weight: 400;
+    color: var(--gold-bright);
+    letter-spacing: 0.1em;
+    text-align: center;
+}
+
+.moon-dial-zone {
     position: relative;
-    border: 2px solid #fbbf24;
-    flex-shrink: 0;
-}
-
-.cat-face {
-    position: relative;
-    width: 100%;
-    height: 100%;
-}
-
-.cat-eye {
-    position: absolute;
-    top: 25px;
-    width: 14px;
-    height: 14px;
-    background-color: #fbbf24;
-    border-radius: 50%;
+    width: 280px;
+    height: 280px;
     display: flex;
     justify-content: center;
     align-items: center;
 }
-.cat-eye.left { left: 15px; }
-.cat-eye.right { right: 15px; }
 
-.clock-dial {
-    width: 2px;
-    height: 8px;
-    background-color: #020617;
-    transform-origin: bottom center;
-    animation: tick 2s infinite linear;
+/* 改善点：画像のように「くっきり」と見える重厚なアンティークゴールドの天体円盤 */
+.astronomy-plate {
+    position: absolute;
+    width: 250px;
+    height: 250px;
+    border-radius: 50%;
+    /* 外枠の太いゴールドリング */
+    border: 3px solid #b45309; 
+    background: radial-gradient(circle, rgba(15, 23, 42, 0.4) 0%, rgba(7, 13, 25, 0.8) 100%);
+    box-shadow: 
+        0 0 20px rgba(217, 119, 6, 0.25), 
+        inset 0 0 15px rgba(217, 119, 6, 0.2);
 }
 
-@keyframes tick {
+/* 円盤の同心円ディテール */
+.inner-ring {
+    position: absolute;
+    inset: 12px;
+    border-radius: 50%;
+    border: 1px dashed rgba(251, 191, 36, 0.4);
+}
+.inner-ring-2 {
+    position: absolute;
+    inset: 45px;
+    border-radius: 50%;
+    border: 1px solid rgba(251, 191, 36, 0.2);
+}
+
+/* ギリシャ文字の刻印（ゴールドで視認性を高く） */
+.glyph {
+    position: absolute;
+    color: #f59e0b;
+    font-weight: bold;
+    font-family: "Times New Roman", serif;
+    font-size: 20px;
+    text-shadow: 0 0 6px rgba(251, 191, 36, 0.6);
+}
+.glyph.xii { top: 18px; left: 50%; transform: translateX(-50%); }
+.glyph.iii { right: 20px; top: 50%; transform: translateY(-50%); }
+.glyph.vi  { bottom: 18px; left: 50%; transform: translateX(-50%); }
+.glyph.ix  { left: 20px; top: 50%; transform: translateY(-50%); }
+
+/* サブ記号（斜め方向の天体装飾） */
+.glyph-sub {
+    position: absolute;
+    color: #ca8a04;
+    font-size: 13px;
+    opacity: 0.7;
+}
+.glyph-sub.tr { top: 45px; right: 45px; }
+.glyph-sub.br { bottom: 45px; right: 45px; }
+.glyph-sub.bl { bottom: 45px; left: 45px; }
+.glyph-sub.tl { top: 45px; left: 45px; }
+
+/* 回転する手前の三日月 */
+.crescent-moon {
+    position: relative;
+    z-index: 5;
+    width: 170px;
+    height: 170px;
+    border-radius: 50%;
+    box-shadow: -24px 14px 0 0 #fbbf24;
+    filter: drop-shadow(0 0 12px rgba(251, 191, 36, 0.5));
+    cursor: grab;
+    transform: rotate(0deg);
+    transform-origin: center center;
+    transition: transform 0.05s linear;
+}
+.crescent-moon:active {
+    cursor: grabbing;
+}
+
+.instruction-text {
+    text-align: center;
+    padding: 0 15px;
+}
+
+.instruction-text p {
+    font-size: 13px;
+    color: #94a3b8;
+    line-height: 1.6;
+}
+
+.progress-dots {
+    display: flex;
+    gap: 8px;
+}
+
+.progress-dots span {
+    width: 6px;
+    height: 6px;
+    background-color: #334155;
+    border-radius: 50%;
+}
+
+.progress-dots span.active {
+    background-color: var(--gold-dim);
+    box-shadow: 0 0 8px var(--gold-dim);
+}
+
+/* 結果画面 */
+.result-container {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.result-visual-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 10px 0 10px;
+}
+
+.mini-moon-clock {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    box-shadow: 0 -15px 25px var(--gold-bright);
+    background: radial-gradient(circle, rgba(254, 249, 195, 0.2), transparent);
+    color: rgba(255, 255, 255, 0.4);
+    font-family: serif;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding-bottom: 8px;
+    font-size: 12px;
+}
+
+/* 黒猫 */
+.black-cat-container {
+    width: 100px;
+    height: 100px;
+    position: relative;
+}
+
+.cute-black-cat {
+    position: absolute;
+    bottom: 0;
+    right: 10px;
+    width: 76px;
+    height: 76px;
+    background-color: #161d2a;
+    border-radius: 50% 50% 48% 48%;
+    border: 2px solid #1e293b;
+    box-shadow: 0 8px 16px rgba(0,0,0,0.4);
+}
+
+.cat-ear {
+    position: absolute;
+    top: -10px;
+    width: 24px;
+    height: 28px;
+    background-color: #161d2a;
+    border-radius: 4px 20px 4px 4px;
+}
+.cat-ear.left { left: -2px; transform: rotate(-15deg); }
+.cat-ear.right { right: -2px; transform: rotate(15deg); border-radius: 20px 4px 4px 4px; }
+.ear-inner {
+    width: 12px;
+    height: 18px;
+    background-color: #fda4af;
+    margin: 6px auto 0 auto;
+    border-radius: 50% 50% 40% 40%;
+    opacity: 0.7;
+}
+
+.cat-eyes-container {
+    display: flex;
+    justify-content: space-between;
+    width: 50px;
+    margin: 22px auto 0 auto;
+}
+.cat-eye-art {
+    position: relative;
+    width: 18px;
+    height: 14px;
+    background-color: #fef08a;
+    border-radius: 50%;
+    overflow: hidden;
+}
+.cat-pupil {
+    position: absolute;
+    top: 0;
+    left: 7px;
+    width: 4px;
+    height: 100%;
+    background-color: #0f172a;
+    border-radius: 2px;
+}
+.cat-highlight {
+    position: absolute;
+    top: 2px;
+    left: 3px;
+    width: 3px;
+    height: 3px;
+    background-color: #ffffff;
+    border-radius: 50%;
+}
+
+.cat-nose {
+    width: 6px;
+    height: 4px;
+    background-color: #f43f5e;
+    border-radius: 50%;
+    margin: 2px auto 0 auto;
+}
+.cat-mouth {
+    text-align: center;
+    font-size: 10px;
+    color: #334155;
+    margin-top: -4px;
+    letter-spacing: -2px;
+}
+
+.cat-whiskers-left, .cat-whiskers-right {
+    position: absolute;
+    top: 38px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+.cat-whiskers-left { left: -14px; transform: rotate(-5deg); }
+.cat-whiskers-right { right: -14px; transform: rotate(5deg); }
+.cat-whiskers-left span, .cat-whiskers-right span {
+    width: 16px;
+    height: 1px;
+    background-color: rgba(255, 255, 255, 0.2);
+}
+
+.cat-chain {
+    position: absolute;
+    bottom: 6px;
+    left: 13px;
+    width: 46px;
+    height: 12px;
+    border-bottom: 2px solid #eab308;
+    border-radius: 50%;
+}
+.cat-gold-watch {
+    position: absolute;
+    bottom: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 26px;
+    height: 26px;
+    background-color: #fef08a;
+    border: 2px solid #ca8a04;
+    border-radius: 50%;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.5);
+}
+.cat-gold-watch::before {
+    content: '';
+    position: absolute;
+    top: -4px;
+    left: 10px;
+    width: 2px;
+    height: 4px;
+    background-color: #ca8a04;
+}
+.watch-hand {
+    position: absolute;
+    top: 4px;
+    left: 10px;
+    width: 2px;
+    height: 8px;
+    background-color: #1e293b;
+    transform-origin: bottom center;
+    animation: watchTick 4s infinite linear;
+}
+@keyframes watchTick {
     0% { transform: rotate(0deg); }
     100% { transform: rotate(360deg); }
 }
 
-.dialog-text {
-    font-size: 14px;
-    line-height: 1.5;
-    color: #e2e8f0;
+/* お告げカード */
+.fortune-paper {
+    flex: 1;
+    background: rgba(15, 23, 42, 0.45);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    color: var(--text-white);
+    border-radius: 16px;
+    margin: 20px 0;
+    padding: 30px 24px;
+    border: 1px solid rgba(251, 191, 36, 0.15);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+    display: flex;
+    flex-direction: column;
 }
 
-/* 3D風 月ギミック */
-.moon-stage {
-    flex-grow: 1;
+.scroll-content {
+    flex: 1;
+    overflow-y: auto;
     display: flex;
     flex-direction: column;
     justify-content: center;
-    align-items: center;
-    width: 100%;
 }
 
-.moon-wrapper {
-    position: relative;
-    width: 180px;
-    height: 180px;
-    cursor: grab;
-    transition: transform 0.1s ease;
-}
-
-.moon-body {
-    position: absolute;
-    width: 100%;
-    height: 100%;
-    background: radial-gradient(circle at 30% 30%, #fef08a 0%, #fbbf24 70%, #d97706 100%);
-    border-radius: 50%;
-    box-shadow: 0 0 40px rgba(251, 191, 36, 0.4);
-}
-
-/* 重なりで三日月を作る影 */
-.moon-shadow {
-    position: absolute;
-    width: 100%;
-    height: 100%;
-    background-color: #090d16;
-    border-radius: 50%;
-    top: -10px;
-    left: 45px;
-    transition: left 0.3s ease;
-}
-
-.guide-text {
-    margin-top: 30px;
-    font-size: 12px;
-    color: #94a3b8;
-    letter-spacing: 0.2em;
-}
-
-/* 結果画面：おみくじカード */
-.screen-title {
-    color: #fbbf24;
-    font-size: 24px;
-    margin-top: 10px;
-    letter-spacing: 0.1em;
-}
-
-.subtitle {
-    font-size: 13px;
-    color: #94a3b8;
-    margin-top: 5px;
-}
-
-.fortune-card {
-    width: 100%;
-    background: rgba(15, 23, 42, 0.8);
-    border: 1px solid rgba(251, 191, 36, 0.3);
-    border-radius: 24px;
-    padding: 35px 25px;
+.poem-display {
+    font-size: 16px;
+    line-height: 2;
     text-align: center;
-    box-shadow: 0 15px 30px rgba(0,0,0,0.5);
-    margin: auto 0;
-}
-
-.poem-text {
-    font-size: 18px;
-    line-height: 1.8;
-    color: #f1f5f9;
     font-style: italic;
+    color: #e2e8f0;
     white-space: pre-line;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.5);
 }
 
-.divider {
-    height: 1px;
-    background: linear-gradient(90deg, transparent, rgba(251, 191, 36, 0.4), transparent);
-    margin: 30px 0;
+.paper-divider {
+    text-align: center;
+    color: var(--gold-dim);
+    font-size: 11px;
+    margin: 25px 0;
+    letter-spacing: 0.5em;
+    opacity: 0.7;
 }
 
 .challenge-title {
-    color: #fbbf24;
-    font-size: 14px;
-    font-weight: bold;
-    margin-bottom: 15px;
+    font-size: 13px;
+    color: var(--gold-bright);
+    text-align: center;
+    margin-bottom: 12px;
     letter-spacing: 0.05em;
 }
 
-.challenge-text {
-    font-size: 16px;
+.challenge-display {
+    font-size: 15px;
     line-height: 1.6;
+    text-align: center;
     color: #cbd5e1;
+    font-weight: 400;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.5);
 }
 
-/* ボタンデザイン */
-.action-buttons, .back-zone {
-    width: 100%;
+/* ボタン群 */
+.nav-actions {
     display: flex;
     flex-direction: column;
-    gap: 15px;
-    margin-bottom: 20px;
+    gap: 12px;
 }
 
-.btn {
+.menu-btn {
     width: 100%;
     padding: 16px;
-    border-radius: 30px;
+    border-radius: 28px;
+    font-size: 15px;
+    font-weight: 600;
     border: none;
-    font-size: 16px;
-    font-weight: bold;
     cursor: pointer;
-    transition: all 0.3s ease;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 10px;
+    transition: transform 0.2s;
 }
 
-.btn-primary {
-    background: linear-gradient(135deg, #fbbf24 0%, #d97706 100%);
-    color: #020617;
-    box-shadow: 0 4px 15px rgba(217, 119, 6, 0.3);
+.menu-btn:active {
+    transform: scale(0.98);
 }
 
-.btn-secondary {
-    background: rgba(30, 41, 59, 0.8);
+.menu-btn.primary {
+    background: linear-gradient(135deg, #fde047 0%, #eab308 100%);
+    color: #0f172a;
+}
+
+.menu-btn.secondary {
+    background: rgba(30, 41, 59, 0.6);
     color: #f1f5f9;
     border: 1px solid rgba(251, 191, 36, 0.2);
 }
 
-.btn:active {
-    transform: scale(0.98);
-}
-
-/* 星の海（コミュニティ） */
-.ocean-container {
-    width: 100%;
-    flex-grow: 1;
-    position: relative;
-    overflow: hidden;
-    margin: 20px 0;
-}
-
-.ocean-star {
-    position: absolute;
-    background: rgba(30, 41, 59, 0.9);
-    border: 1px solid rgba(251, 191, 36, 0.3);
-    padding: 12px 16px;
-    border-radius: 20px;
-    font-size: 13px;
-    max-width: 260px;
-    color: #e2e8f0;
-    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
-    animation: float 6s infinite ease-in-out;
-    cursor: pointer;
-    transition: transform 0.3s;
-}
-
-.ocean-star:hover {
-    border-color: #fbbf24;
-}
-
-@keyframes float {
-    0%, 100% { transform: translateY(0px); }
-    50% { transform: translateY(-15px); }
-}
-
-/* クロ猫就寝演出（エンディング） */
-.bed-scene {
+/* 星の海 */
+.ocean-view {
+    flex: 1;
     display: flex;
     flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    height: 100%;
-    gap: 40px;
 }
 
-.sleeping-cat {
-    width: 120px;
-    height: 80px;
-    background-color: #1e293b;
-    border-radius: 40px 40px 10px 10px;
+.ocean-intro {
+    text-align: center;
+    font-size: 12px;
+    color: #64748b;
+    margin-bottom: 20px;
+}
+
+.starry-ocean-mesh {
+    flex: 1;
     position: relative;
-    border: 2px solid #fbbf24;
 }
 
-.cat-eyes-closed {
+.drifting-soul {
     position: absolute;
-    top: 25px;
+    background: rgba(15, 23, 42, 0.85);
+    border: 1px solid rgba(251, 191, 36, 0.25);
+    padding: 12px 16px;
+    border-radius: 18px;
+    font-size: 12px;
+    color: #cbd5e1;
+    max-width: 220px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    cursor: pointer;
+}
+
+/* 就寝エンディング */
+.sleeping-wrap {
+    margin: auto;
+    text-align: center;
+}
+
+.cozy-bed {
+    position: relative;
+    width: 140px;
+    height: 90px;
+    background: #1e293b;
+    border-radius: 12px;
+    border: 1px solid #334155;
+    margin: 0 auto 30px auto;
+}
+
+.cat-sleeping {
+    position: absolute;
+    top: 15px;
     left: 25px;
-    width: 70px;
+    width: 50px;
+    height: 35px;
+    background: #0f172a;
+    border-radius: 20px;
+}
+
+.closed-eyes {
+    position: absolute;
+    top: 15px;
+    left: 10px;
+    width: 30px;
     height: 2px;
     display: flex;
     justify-content: space-between;
 }
 
-.cat-eyes-closed::before, .cat-eyes-closed::after {
+.closed-eyes::before, .closed-eyes::after {
     content: '';
-    width: 15px;
-    height: 8px;
-    border-bottom: 3px solid #fbbf24;
-    border-radius: 0 0 10px 10px;
+    width: 10px;
+    height: 5px;
+    border-bottom: 2px solid #475569;
+    border-radius: 50%;
 }
 
-.futon {
+.quilt {
     position: absolute;
-    bottom: -5px;
-    left: -5px;
-    width: 130px;
-    height: 45px;
-    background: linear-gradient(to bottom, #3b82f6, #1d4ed8);
-    border-radius: 10px;
-    border: 1px solid rgba(255,255,255,0.2);
+    bottom: 0;
+    width: 100%;
+    height: 50px;
+    background: linear-gradient(180deg, #1d4ed8 0%, #1e3a8a 100%);
+    border-top: 3px solid #3b82f6;
+    border-radius: 0 0 11px 11px;
 }
 
-.goodnight-text {
-    font-size: 18px;
-    color: #94a3b8;
+.night-phrase {
+    color: #64748b;
+    font-size: 15px;
     letter-spacing: 0.1em;
-    animation: fadeInOut 3s forwards;
-}
-
-@keyframes fadeInOut {
-    0% { opacity: 0; }
-    20% { opacity: 1; }
-    80% { opacity: 1; }
-    100% { opacity: 0.3; }
 }
